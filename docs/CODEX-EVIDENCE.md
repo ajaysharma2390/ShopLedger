@@ -2,21 +2,21 @@
 
 **Contributor** [ajaysharma2390](https://github.com/ajaysharma2390) · **Session** 17 December 2026 · **Starting point** workshop ZIP
 
-The workshop supplied the POS, Khata ledger and invoice renderer. The work recorded here addresses a narrower problem. A customer can receive a printed total different from the charge. Even when the total agrees, GST can be wrong.
+The workshop supplied the POS, Khata ledger and invoice renderer. Three Codex-assisted tickets cover billing, order history, settlements and inventory. A customer can receive a printed total different from the charge. Even when the total agrees, GST can be wrong.
 
 ## Eight-stage project record
 
-These are descriptive stage labels. The middle six are a project mapping pending confirmation of workshop terminology.
+The stage names follow the workshop submission form.
 
 | Stage | Codex task and decision | Evidence |
 |---|---|---|
 | 1 Understand | Read the routes and modules before editing. Trace order placement and the separate print endpoint. | [Architecture](architecture.svg) |
-| 2 Define | Require matching subtotal, discount, line rates, tax, split and final total. Preserve the database. | [Acceptance checks](../test/invoice.test.js) |
-| 3 Plan | Use in-memory orders for tests and a disposable copy for HTTP checks. Keep the billing change inside invoice.js. | [Contributor instructions](../AGENTS.md) |
-| 4 Reproduce | Characterize four cases before editing. A capped coupon regression then failed. | Session results below |
-| 5 Implement | Reuse pricing.computeTotals and map its lines to the existing invoice rows. | [Invoice](../lib/invoice.js) and [pricing](../lib/pricing.js) |
-| 6 Verify | Compare rendered HTML against four saved orders. Keep the passing 18% control unchanged. | Results below and [HTTP test](../test/receipt.test.js) |
-| 7 Release | Package a loopback demo with synthetic products, disabled-by-default export and a dependency lock. | [Runbook](../README.md) |
+| 2 Plan | Pin the original behavior, isolate HTTP writes and verify database hashes. | [Contributor guide](../AGENTS.md) and session notes |
+| 3 Build | Share pricing, compare year-first dates, validate payments and restore stock by item ID. | [Library modules](../lib) |
+| 4 Test | Run failing regressions before fixes, then verify the API in disposable copies. | [Tests](../test) |
+| 5 Review | Check equal totals with different GST, malformed balances, duplicate lines and repeat cancellations. | [Ledger tests](../test/orders-ledger.test.js) and [stock tests](../test/inventory.test.js) |
+| 6 Document | Record request flow, setup and test outcomes. | [Diagram](architecture.svg) and [README](../README.md) |
+| 7 Ship | Package a loopback demo with synthetic products, disabled-by-default export and a dependency lock. | [Runbook](../README.md) |
 | 8 Automate | Run the regression suite on pushes and PRs. Check the Actions run for hosted results. | [Workflow](../.github/workflows/invoices.yml) |
 
 ## Session evidence
@@ -46,6 +46,15 @@ Codex used PowerShell for source inspection, Node's test runner for assertions a
 | #1008 | ₹590.00 | ₹590.00 | ₹590.00 |
 
 The unit fixtures are synthetic. In the #1002 fixture, a ₹1,062 total hid a ₹18 GST error. This motivated separate assertions for tax and discount. The public demo omits workshop records.
+
+## Tickets 2 and 3
+
+| Ticket | Before changes | After changes |
+|---|---|---|
+| Order history and Khata | Seven characterization tests passed, then three new regressions failed. A December?January filter missed two orders. A string payment of 500 left a balance of ??1,198,067.99. | All four orders appeared. Reloading the customer after payment showed ?732.01. Eight invalid HTTP requests were rejected. |
+| Stock and cancellations | Five characterization tests passed, then three new regressions failed. The last unit returned HTTP 409. A cancellation left stock one unit short. | HTTP 201 for the last unit. Physical stock moved 4 ? 3 ? 4, with three reserved throughout. A second cancellation returned HTTP 400. |
+
+The public checkout passed 26 tests locally, including the HTTP invoice test. Workshop database checksums matched before and after each ticket. The public demo excludes customer records. Prior inventory and ledger discrepancies still require reconciliation. The order route still converts zero quantities to one before inventory validation.
 
 ## Model and reasoning effort
 
