@@ -1,0 +1,41 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "sku": "DEMO-1",
+      "name": "Rice",
+      "category": "General",
+      "unit": "pack",
+      "hsn": "1006",
+      "price": 560,
+      "stock": 50,
+      "reserved": 0
+    },
+    {
+      "id": 2,
+      "sku": "DEMO-2",
+      "name": "Ghee",
+      "category": "General",
+      "unit": "pack",
+      "hsn": "0405",
+      "price": 560,
+      "stock": 50,
+      "reserved": 0
+    },
+    {
+      "id": 3,
+      "sku": "DEMO-3",
+      "name": "Tea",
+      "category": "General",
+      "unit": "pack",
+      "hsn": "0902",
+      "price": 250,
+      "stock": 50,
+      "reserved": 0
+    }
+  ],
+  "orders": [],
+  "customers": [],
+  "auditLog": [],
+  "settlements": []
+}

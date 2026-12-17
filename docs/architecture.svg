@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger architecture and order flow</title>
+  <desc id="desc">Follow steps one through seven from the browser to JSON storage. The separate print route recalculates totals in invoice.js.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path fill="#426078" d="M0 0L8 4L0 8Z"/></marker>
+    <style>
+      text{font:16px sans-serif;fill:#183247}
+      .heading{font:bold 30px sans-serif}
+      .label{font:bold 14px sans-serif;letter-spacing:1.4px;fill:#46627a}
+      .file{font:bold 17px monospace}
+      .note{font:14px sans-serif}
+      .box{fill:white;stroke:#b7cbd7;stroke-width:1.5}
+      .step{fill:#006c68}
+      .num{font:bold 15px sans-serif;fill:white;text-anchor:middle}
+      .link{fill:none;stroke:#426078;stroke-width:2;marker-end:url(#arrow)}
+      .ticket{fill:#fff1d6;stroke:#c8750a;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1200" height="800" fill="#f2f6f9"/>
+  <text x="36" y="51" class="heading">ShopLedger / From cart to receipt</text>
+  <circle cx="788" cy="40" r="13" class="step"/><text x="788" y="45" class="num">1</text>
+  <text x="810" y="46" class="note">Order sequence</text>
+  <rect x="963" y="29" width="22" height="22" rx="5" class="ticket"/>
+  <text x="997" y="46" class="note">Invoice ticket</text>
+  <rect x="36" y="82" width="275" height="105" rx="12" class="box"/>
+  <circle cx="64" cy="111" r="15" class="step"/><text x="64" y="116" class="num">1</text>
+  <text x="91" y="117" class="file">public/</text>
+  <text x="56" y="145">Browser · js/app.js</text>
+  <text x="56" y="169" class="note">POST /api/orders</text>
+  <path d="M311 134H365" class="link"/>
+  <rect x="367" y="82" width="427" height="105" rx="12" class="box"/>
+  <text x="389" y="116" class="file">server.js</text>
+  <text x="389" y="144">Express · static UI · JSON · /api routers</text>
+  <text x="389" y="169" class="note">GET /orders/:id/invoice</text>
+  <rect x="858" y="82" width="306" height="105" rx="12" class="box"/>
+  <text x="879" y="116" class="file">config.js</text>
+  <text x="879" y="144">Port, shop and inventory</text>
+  <text x="879" y="169" class="note">HSN slabs, default GST and coupons</text>
+  <path d="M858 134H796M505 187V224" class="link"/>
+  <rect x="36" y="226" width="758" height="128" rx="12" class="box"/>
+  <text x="55" y="251" class="label">routes/   ·   /api</text>
+  <rect x="51" y="265" width="162" height="74" rx="8" fill="#dff3ef"/>
+  <circle cx="73" cy="287" r="14" class="step"/><text x="73" y="292" class="num">2</text>
+  <text x="94" y="293" class="file">orders.js</text>
+  <text x="63" y="322" class="note">POST /orders</text>
+  <text x="234" y="293" class="file">products.js</text><text x="234" y="322" class="note">Catalog, coupons</text>
+  <text x="416" y="293" class="file">customers.js</text><text x="416" y="322" class="note">Khata, settlements</text>
+  <text x="617" y="293" class="file">reports.js</text><text x="617" y="322" class="note">Preview, GST, export</text>
+  <path d="M130 339V386" class="link"/>
+  <rect x="36" y="388" width="758" height="374" rx="12" class="box"/>
+  <text x="56" y="418" class="label">lib/   ·   ORDER HANDLER CALLS</text>
+  <g fill="#eef6f7">
+    <rect x="52" y="435" width="726" height="53" rx="7"/>
+    <rect x="52" y="498" width="726" height="65" rx="7"/>
+    <rect x="52" y="573" width="726" height="49" rx="7"/>
+    <rect x="52" y="632" width="726" height="49" rx="7"/>
+    <rect x="52" y="691" width="726" height="52" rx="7"/>
+  </g>
+  <g class="step">
+    <circle cx="77" cy="461" r="15"/><circle cx="77" cy="530" r="15"/>
+    <circle cx="77" cy="597" r="15"/><circle cx="77" cy="656" r="15"/><circle cx="77" cy="717" r="15"/>
+  </g>
+  <g><text x="77" y="466" class="num">3</text><text x="77" y="535" class="num">4</text><text x="77" y="602" class="num">5</text><text x="77" y="661" class="num">6</text><text x="77" y="722" class="num">7</text></g>
+  <text x="108" y="467" class="file">store.js</text><text x="222" y="467">read()</text>
+  <text x="343" y="467" class="file">inventory.js</text><text x="510" y="467">find() and check()</text>
+  <text x="108" y="524" class="file">pricing.js</text><text x="244" y="524">computeTotals()</text>
+  <text x="108" y="548" class="note">Discount first, then line GST</text>
+  <text x="399" y="524" class="file">coupons.js</text><text x="536" y="524" class="note">calculateDiscount()</text>
+  <text x="399" y="548" class="file">tax.js</text><text x="536" y="548" class="note">getRateForItem()</text>
+  <text x="108" y="603" class="file">ledger.js</text><text x="244" y="603">chargeOrderToKhata() · credit sales only</text>
+  <text x="108" y="662" class="file">inventory.js</text><text x="245" y="662">reserve()</text>
+  <text x="340" y="662" class="file">orders.js</text><text x="450" y="662">add()</text>
+  <text x="530" y="662" class="file">dates.js</text><text x="640" y="662">today()</text>
+  <text x="108" y="723" class="file">store.js</text><text x="244" y="723">appendAudit() and write() · return HTTP 201</text>
+  <path d="M709 187V205H823V296H856" class="link"/>
+  <path d="M1011 187V245" class="link"/>
+  <rect x="858" y="247" width="306" height="195" rx="12" class="ticket"/>
+  <text x="878" y="275" class="label">PRINTABLE HTML</text>
+  <text x="878" y="305" class="file">lib/invoice.js</text>
+  <text x="878" y="334">render()</text>
+  <text x="878" y="358">computeInvoiceFigures()</text>
+  <text x="878" y="392" class="note">Uses saved items and current rules.</text>
+  <text x="878" y="415" class="note">Taxes gross prices and ignores HSN.</text>
+  <rect x="858" y="494" width="306" height="103" rx="12" class="box"/>
+  <text x="878" y="524" class="file">lib/reports.js</text>
+  <text x="878" y="552">getGstReconciliation()</text>
+  <text x="878" y="578" class="note">Compares saved and printed figures.</text>
+  <path d="M1011 494V444" class="link"/>
+  <path d="M700 354V369H823V545H856" class="link"/>
+  <rect x="858" y="650" width="306" height="112" rx="12" fill="#19364b"/>
+  <text x="878" y="682" class="file" style="fill:white">data/db.json</text>
+  <text x="878" y="710" class="note" style="fill:white">Products, orders, customers,</text>
+  <text x="878" y="733" class="note" style="fill:white">settlements, audit log and IDs</text>
+  <path d="M778 717H856" class="link" marker-start="url(#arrow)"/>
+</svg>
