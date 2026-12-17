@@ -27,3 +27,5 @@ This local demo builds on the ShopLedger workshop starter. The contribution cove
 [Architecture diagram](docs/architecture.svg) · [Contributor guide](AGENTS.md) · [Invoice tests](test/invoice.test.js)
 
 The demo starts from synthetic products in `data/demo.json`. Writes go to the ignored `data/db.json`. Keep the demo local and use fictional data. It lacks staff authentication. Reprints use current coupon and HSN rules, so later configuration changes may affect historical bills.
+
+[Codex Evidence Pack](docs/CODEX-EVIDENCE.md) | [Automated checks](https://github.com/ajaysharma2390/ShopLedger/actions)
